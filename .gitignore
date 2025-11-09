@@ -1,0 +1,142 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# Environment Variables
+.env
+env
+*.env
+.env.local
+.env.*.local
+
+# Configuration files with sensitive data
+config.yaml
+config.yml
+!config.yaml.example
+!config.yml.example
+
+# Logs
+*.log
+logs/
+backup.log
+*.log.*
+
+# Database Backups
+*.sql
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.dump
+*.backup
+*.bak
+backups/
+backup_*/
+test_backup.*
+test_restore.*
+
+# Test Databases
+test_database.db
+test_*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Test files and temporary files
+test_storage/
+test_file.txt
+test_storage_file.txt
+downloaded_file.txt
+*.tmp
+*.temp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Cloud credentials
+credentials.json
+*.pem
+*.key
+*.crt
+service-account*.json
+
+# Compressed files (backups)
+*.gz
+*.bz2
+*.xz
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+
+# Local storage directories
+storage/
+local_backups/
+

@@ -1,0 +1,108 @@
+# Database Backup Utility Configuration Example
+
+# Database configurations
+databases:
+  - name: "production_mysql"
+    type: "mysql"
+    host: "localhost"
+    port: 3306
+    username: "root"
+    password: "password"
+    database: "production_db"
+    backup_type: "full"
+    schedule: "0 2 * * *"  # Daily at 2 AM (cron format)
+    storage:
+      local: "/backups/mysql"
+      cloud:
+        provider: "aws_s3"
+        bucket: "my-backup-bucket"
+        path: "mysql-backups"
+    compression: true
+    compression_type: "gzip"
+    retention_days: 30
+
+  - name: "staging_postgresql"
+    type: "postgresql"
+    host: "staging-db.example.com"
+    port: 5432
+    username: "postgres"
+    password: "staging_password"
+    database: "staging_db"
+    backup_type: "full"
+    schedule: "0 3 * * *"  # Daily at 3 AM
+    storage:
+      local: "/backups/postgresql"
+      cloud:
+        provider: "gcs"
+        bucket: "staging-backups"
+        path: "postgresql-backups"
+    compression: true
+    compression_type: "tar"
+    retention_days: 14
+
+  - name: "analytics_mongodb"
+    type: "mongodb"
+    host: "mongo-cluster.example.com"
+    port: 27017
+    username: "analytics_user"
+    password: "mongo_password"
+    database: "analytics_db"
+    backup_type: "full"
+    schedule: "0 4 * * *"  # Daily at 4 AM
+    storage:
+      local: "/backups/mongodb"
+      cloud:
+        provider: "azure"
+        container: "analytics-backups"
+        path: "mongodb-backups"
+    compression: true
+    compression_type: "7z"
+    retention_days: 7
+
+  - name: "local_sqlite"
+    type: "sqlite"
+    database_path: "/data/app.db"
+    backup_type: "full"
+    schedule: "0 */6 * * *"  # Every 6 hours
+    storage:
+      local: "/backups/sqlite"
+    compression: true
+    compression_type: "gzip"
+    retention_days: 7
+
+# Storage configurations
+storage:
+  local:
+    path: "/backups"
+  
+  cloud:
+    aws_s3:
+      access_key_id: "${AWS_ACCESS_KEY_ID}"
+      secret_access_key: "${AWS_SECRET_ACCESS_KEY}"
+      bucket: "my-backup-bucket"
+      region: "us-east-1"
+    
+    gcs:
+      project_id: "${GOOGLE_CLOUD_PROJECT_ID}"
+      bucket: "my-backup-bucket"
+      credentials_path: "/path/to/credentials.json"
+    
+    azure:
+      account_name: "${AZURE_STORAGE_ACCOUNT_NAME}"
+      account_key: "${AZURE_STORAGE_ACCOUNT_KEY}"
+      container: "backups"
+
+# Notification configurations
+notifications:
+  slack:
+    webhook_url: "${SLACK_WEBHOOK_URL}"
+    channel: "#backups"
+    username: "Database Backup Bot"
+    icon_emoji: ":floppy_disk:"
+
+# Logging configuration
+logging:
+  level: "INFO"
+  file: "backup.log"
+  max_size: "10MB"
+  backup_count: 5
